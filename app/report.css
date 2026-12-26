@@ -1,0 +1,76 @@
+.report-view {
+  width: min(980px, calc(100% - 48px));
+  min-height: calc(100vh - 190px);
+  margin: 14px auto 34px;
+  padding: 42px 48px;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  box-shadow: 0 8px 24px rgba(17, 30, 33, 0.06);
+}
+
+.empty-report { min-height: 420px; display: grid; place-content: center; text-align: center; color: var(--muted); }
+.empty-index { color: #c5ced0; font-size: 54px; font-weight: 800; }
+.empty-report h2 { margin: 8px 0; color: var(--ink); font-size: 21px; }
+.empty-report p { max-width: 480px; margin: 0; font-size: 13px; }
+
+.report-header { padding-bottom: 25px; border-bottom: 3px solid var(--ink); }
+.report-kicker { margin: 0 0 5px; color: var(--brand); font-size: 11px; font-weight: 800; }
+.report-header h2 { margin: 0; font-size: 28px; line-height: 1.25; letter-spacing: 0; }
+.report-meta { display: flex; flex-wrap: wrap; gap: 6px; margin-top: 12px; }
+
+.report-summary { padding: 24px 0; border-bottom: 1px solid var(--line); }
+.report-summary h3, .report-section h3 { margin: 0 0 9px; font-size: 16px; }
+.report-summary p { margin: 0; font-size: 14px; line-height: 1.8; }
+
+.identity-grid { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); margin: 0; border-bottom: 1px solid var(--line); }
+.identity-heading { padding-top: 22px; }
+.identity-item { min-width: 0; padding: 16px 14px 16px 0; }
+.identity-item dt { color: var(--muted); font-size: 11px; font-weight: 700; }
+.identity-item dd { margin: 4px 0 0; font-size: 13px; font-weight: 700; overflow-wrap: anywhere; }
+
+.report-section { padding: 23px 0; border-bottom: 1px solid var(--line); }
+.report-section-title { display: flex; align-items: baseline; gap: 8px; }
+.report-section-index { color: var(--brand); font-size: 11px; font-weight: 800; }
+.insight-list { display: grid; gap: 11px; margin: 0; padding: 0; list-style: none; }
+.insight { padding-left: 12px; border-left: 2px solid var(--line-strong); }
+.insight[data-kind="gap"] { border-left-color: var(--warning); }
+.insight[data-kind="inference"] { border-left-color: var(--accent); }
+.insight-text { margin: 0; font-size: 13px; line-height: 1.75; }
+.kind-label { min-height: 19px; margin-right: 6px; padding: 0 5px; vertical-align: 1px; font-size: 10px; }
+.kind-label.fact { background: #e8f4ee; color: var(--success); }
+.kind-label.inference { background: #e7f3f5; color: var(--accent-dark); }
+.kind-label.gap { background: var(--warning-soft); color: var(--warning); }
+
+.evidence-list { display: grid; gap: 5px; margin-top: 7px; }
+.evidence { margin: 0; padding: 7px 9px; background: var(--surface-soft); color: #4e5b60; font-size: 11px; line-height: 1.6; }
+.evidence a { margin-left: 6px; white-space: nowrap; }
+
+.plain-list { margin: 0; padding-left: 20px; }
+.plain-list li { margin: 7px 0; font-size: 13px; line-height: 1.65; }
+.source-citations { display: grid; gap: 8px; margin: 0; padding: 0; list-style: none; }
+.source-citations li { display: grid; grid-template-columns: 24px minmax(0, 1fr); gap: 8px; font-size: 12px; }
+.citation-number { color: var(--brand); font-weight: 800; }
+.citation-title { font-weight: 700; overflow-wrap: anywhere; }
+.citation-publisher { display: block; color: var(--muted); font-size: 11px; }
+
+.disclaimer { margin: 26px 0 0; padding: 12px; border: 1px solid #ecc9c5; background: var(--danger-soft); color: #70201a; font-size: 11px; line-height: 1.65; }
+
+@media (max-width: 840px) {
+  .report-view { width: calc(100% - 28px); min-height: 500px; margin: 12px auto 24px; padding: 28px 24px; }
+}
+
+@media (max-width: 520px) {
+  .report-view { width: 100%; margin: 12px 0 0; padding: 24px 16px; border-left: 0; border-right: 0; box-shadow: none; }
+  .report-header h2 { font-size: 23px; }
+  .identity-grid { grid-template-columns: 1fr; }
+  .identity-item { border-bottom: 1px dotted var(--line); }
+}
+
+@media print {
+  body { background: #fff; }
+  .app-header, .source-workspace, .report-toolbar, .report-actions, .warning-area, .toast { display: none !important; }
+  .app-shell, .report-workspace { display: block; height: auto; overflow: visible; }
+  .report-view { width: 100%; min-height: 0; margin: 0; padding: 0; border: 0; box-shadow: none; }
+  .report-section, .report-summary { break-inside: avoid; }
+  a { color: #000; text-decoration: none; }
+}

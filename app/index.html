@@ -1,0 +1,165 @@
+<!doctype html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="实时政策检索、官方正文获取、材料上传、结构化研判和报告导出 SaaS 工作台">
+  <title>策读 · 政策研究 SaaS</title>
+  <link rel="stylesheet" href="/base.css">
+  <link rel="stylesheet" href="/workspace.css">
+  <link rel="stylesheet" href="/report.css">
+</head>
+<body>
+  <header class="app-header">
+    <div class="brand-block">
+      <div class="brand-mark" aria-hidden="true">策</div>
+      <div>
+        <h1>策读</h1>
+        <p>政策检索与可追溯研判 SaaS</p>
+      </div>
+    </div>
+    <div class="runtime-status" aria-label="运行模式">
+      <span id="search-status" class="status-pill">搜索：检测中</span>
+      <span id="analysis-status" class="status-pill">解读：检测中</span>
+      <span id="pdf-status" class="status-pill">PDF：检测中</span>
+    </div>
+  </header>
+
+  <main class="app-shell">
+    <aside class="source-workspace" aria-label="材料工作区">
+      <section class="control-section" aria-labelledby="search-heading">
+        <div class="section-heading">
+          <div>
+            <span class="step-label">01</span>
+            <h2 id="search-heading">实时政策检索</h2>
+          </div>
+          <span class="live-label">公开网络</span>
+        </div>
+        <form id="search-form" class="search-form">
+          <label class="field field-wide">
+            <span>主题或关键词</span>
+            <input id="query" name="query" type="search" minlength="2" maxlength="120" placeholder="例如：人工智能产业规划" required>
+          </label>
+          <label class="field">
+            <span>地区</span>
+            <select id="region" name="region">
+              <option>全国</option>
+              <option>北京市</option>
+              <option>上海市</option>
+              <option>广东省</option>
+              <option>山东省</option>
+              <option>四川省</option>
+            </select>
+          </label>
+          <label class="field">
+            <span>层级</span>
+            <select id="level" name="level">
+              <option>全部</option>
+              <option>国家级</option>
+              <option>省级</option>
+              <option>市县级</option>
+            </select>
+          </label>
+          <fieldset class="field field-wide depth-field">
+            <legend>检索深度</legend>
+            <div class="segmented-control">
+              <label><input type="radio" name="depth" value="standard"><span>标准</span></label>
+              <label><input type="radio" name="depth" value="deep" checked><span>深度</span></label>
+            </div>
+          </fieldset>
+          <label class="official-toggle field-wide">
+            <input id="official-only" type="checkbox" checked>
+            <span><strong>仅纳入官方域名</strong><small>仍在覆盖统计中记录其他候选</small></span>
+          </label>
+          <button id="search-submit" class="button button-primary field-wide" type="submit">联网检索</button>
+        </form>
+        <p id="coverage" class="coverage-text">尚未执行检索。深度模式会运行多组查询并抓取官方正文。</p>
+        <section id="search-audit" class="search-audit" aria-labelledby="audit-heading" hidden>
+          <div class="audit-heading-row">
+            <h3 id="audit-heading">检索覆盖审计</h3>
+            <span id="audit-time"></span>
+          </div>
+          <div id="coverage-metrics" class="audit-metrics"></div>
+          <details class="query-details" open>
+            <summary>查询明细</summary>
+            <div id="query-log" class="query-log"></div>
+          </details>
+          <p id="domain-list" class="domain-list"></p>
+        </section>
+      </section>
+
+      <section class="control-section" aria-labelledby="upload-heading">
+        <div class="section-heading">
+          <div>
+            <span class="step-label">02</span>
+            <h2 id="upload-heading">导入材料</h2>
+          </div>
+        </div>
+        <label id="upload-zone" class="upload-zone" for="file-input">
+          <strong>选择或拖入文件</strong>
+          <span>TXT、MD、HTML、DOCX、文本型 PDF，单文件不超过 10 MB</span>
+          <input id="file-input" type="file" multiple accept=".txt,.md,.html,.htm,.docx,.pdf">
+        </label>
+        <div id="upload-progress" class="upload-progress" hidden></div>
+      </section>
+
+      <section class="materials-section" aria-labelledby="materials-heading">
+        <div class="section-heading materials-heading-row">
+          <div>
+            <span class="step-label">03</span>
+            <h2 id="materials-heading">研判材料</h2>
+          </div>
+          <span id="material-count" class="count-label">0 份</span>
+        </div>
+        <div id="source-list" class="source-list">
+          <div class="empty-compact">检索或上传后，材料会出现在这里。</div>
+        </div>
+      </section>
+    </aside>
+
+    <section class="report-workspace" aria-label="研判报告">
+      <div class="report-toolbar">
+        <div class="purpose-block">
+          <span class="step-label">04</span>
+          <label for="purpose">本次研判目的</label>
+          <input id="purpose" maxlength="300" value="识别适用条件、业务影响、风险和下一步行动">
+        </div>
+        <button id="analyze-button" class="button button-accent" type="button" disabled>生成研判报告</button>
+        <p id="model-disclosure" class="model-disclosure" hidden></p>
+      </div>
+
+      <div id="warning-area" class="warning-area" aria-live="polite" hidden></div>
+
+      <div class="report-actions" aria-label="报告导出">
+        <span id="report-state">尚未生成报告</span>
+        <div class="action-group">
+          <button id="export-html" class="button button-quiet" type="button" disabled>导出 HTML</button>
+          <button id="export-json" class="button button-quiet" type="button" disabled>导出 JSON</button>
+          <button id="print-report" class="button button-quiet" type="button" disabled>打印 / PDF</button>
+          <button id="clear-report" class="button button-quiet" type="button" disabled>清除报告</button>
+        </div>
+      </div>
+
+      <article id="report-view" class="report-view">
+        <div class="empty-report">
+          <span class="empty-index">04</span>
+          <h2>等待生成研判</h2>
+          <p>至少选择一份材料。报告会区分事实、推断和信息缺口，并保留原文证据。</p>
+        </div>
+      </article>
+    </section>
+  </main>
+
+  <dialog id="source-dialog" class="source-dialog">
+    <div class="dialog-header">
+      <h2 id="dialog-title">材料预览</h2>
+      <button id="dialog-close" class="icon-button" type="button" aria-label="关闭预览" title="关闭">×</button>
+    </div>
+    <div id="dialog-meta" class="dialog-meta"></div>
+    <pre id="dialog-content" class="dialog-content"></pre>
+  </dialog>
+
+  <div id="toast" class="toast" role="status" aria-live="polite" hidden></div>
+  <script type="module" src="/app.js"></script>
+</body>
+</html>
