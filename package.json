@@ -1,0 +1,8 @@
+{
+  "name": "policy-insight-mvp",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test:export": "node tests/test_export.mjs"
+  }
+}

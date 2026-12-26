@@ -1,0 +1,10 @@
+__pycache__/
+*.py[cod]
+.env
+.venv/
+coverage/
+*.log
+.env.*
+!.env.example
+output/
+node_modules/
